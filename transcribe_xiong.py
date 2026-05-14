@@ -1,0 +1,34 @@
+import sys
+import io
+from faster_whisper import WhisperModel
+
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+print("Loading Whisper model...", flush=True)
+model = WhisperModel("small", device="cpu", compute_type="int8")
+
+audio_files = [
+    r"C:\Users\wangzengzeng\.openclaw\media\outbound\6dd97327-9b1e-4ce0-8cf3-480d166384a9.mp3"
+]
+
+for i, audio_path in enumerate(audio_files, 1):
+    print(f"Transcribing file {i}...", flush=True)
+    
+    try:
+        segments, info = model.transcribe(audio_path, language="zh", beam_size=5)
+        
+        full_text = []
+        for segment in segments:
+            text = segment.text.strip()
+            if text:
+                full_text.append(text)
+        
+        output_file = rf"C:\Users\wangzengzeng\.openclaw\workspace-vipthink\transcript_xiong.txt"
+        with open(output_file, "w", encoding="utf-8") as f:
+            f.write("\n".join(full_text))
+        print(f"Saved to: {output_file}", flush=True)
+        
+    except Exception as e:
+        print(f"Error file {i}: {e}", flush=True)
+
+print("Done!", flush=True)
