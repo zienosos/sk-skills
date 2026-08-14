@@ -1,0 +1,32 @@
+name: sk-skills
+type: active-local-tool
+owner: zienosos
+status: active
+usage_frequency: high
+source: local
+path: /Users/zienosos/Documents/Codex/2026-05-24/hello/sk-skills
+created_at:
+last_reviewed: 2026-06-22
+review_after: 2026-07-22
+risk: high
+contains_sensitive_data: true
+purpose: VIPthink 港澳 CC 团队本地 AI 教练技能库，服务话术、业绩、CRM、录音分析和业务诊断。
+daily_entry: LOCAL_USAGE.md
+quick_commands: QUICK_COMMANDS.md
+runbook: README.md
+hygiene_rules: HYGIENE.md
+outputs_policy: no-runtime-outputs-in-skill-library
+keep:
+  - SKILL.md files
+  - controlled TOP case text
+  - limited controlled audio samples
+  - small helper scripts
+clean:
+  - plaintext webhooks
+  - tokens
+  - cookies
+  - new raw recordings
+  - one-off analysis files
+  - spreadsheets
+next_action: maintain-local-index-and-token-hygiene
+notes: TOP_cases 含音频样例，按受控培训素材处理；Webhook 和飞书 token 已改为环境变量口径。

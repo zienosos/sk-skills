@@ -153,8 +153,8 @@ await page.evaluate(() => {
 - **03組內容** → 發去「港澳CC03組」釘釘群
 
 ### Webhook地址
-- 02組：`https://oapi.dingtalk.com/robot/send?access_token=f82e421d2a6c26e551b00bd54aff4a4049d0ba7b8b8f1415e45e47c7937e869b`
-- 03組：`https://oapi.dingtalk.com/robot/send?access_token=ff1f5667640a2d29f8c9bb5b1dbeff9bdf423a8df7775a6edba8db346400bf33`
+- 02組：從環境變量 `DINGTALK_CC02_WEBHOOK` 讀取，不要寫入文檔或代碼。
+- 03組：從環境變量 `DINGTALK_CC03_WEBHOOK` 讀取，不要寫入文檔或代碼。
 
 ---
 
@@ -233,8 +233,8 @@ async def main():
                     '大家加油打電話啦！💪越努力越幸運！🔥')
 
         import requests
-        url_02 = 'https://oapi.dingtalk.com/robot/send?access_token=f82e421d2a6c26e551b00bd54aff4a4049d0ba7b8b8f1415e45e47c7937e869b'
-        url_03 = 'https://oapi.dingtalk.com/robot/send?access_token=ff1f5667640a2d29f8c9bb5b1dbeff9bdf423a8df7775a6edba8db346400bf33'
+        url_02 = os.environ['DINGTALK_CC02_WEBHOOK']
+        url_03 = os.environ['DINGTALK_CC03_WEBHOOK']
         requests.post(url_02, json={'msgtype': 'text', 'text': {'content': make_msg('港澳CC02組', avg_02_b, avg_02_t, below_02, ts)}})
         requests.post(url_03, json={'msgtype': 'text', 'text': {'content': make_msg('港澳CC03組', avg_03_b, avg_03_t, below_03, ts)}})
 

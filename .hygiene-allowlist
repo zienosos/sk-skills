@@ -1,0 +1,8 @@
+# Controlled internal TOP case audio samples.
+# Do not add new audio here unless HYGIENE.md checks are satisfied.
+TOP_cases/jason/jason-001_audio.mp3
+TOP_cases/jason/jason-002_audio.mp3
+TOP_cases/jiyou/jiyou-002_pre_課前.mp3
+TOP_cases/jiyou/jiyou-002_pre_課後.mp3
+TOP_cases/jiyou/recA_audio.mp3
+TOP_cases/jiyou/recB_audio.mp3

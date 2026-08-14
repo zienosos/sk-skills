@@ -116,12 +116,12 @@ YYYY年MM月DD日 HH:MM
 ```python
 import requests
 
-webhook = "https://oapi.dingtalk.com/robot/send?access_token=93b759980ae566ac2131777f6de2b50441a9ab122dfcbe3801588ab0538b8c4c"
+webhook = os.environ["DINGTALK_MA_DAO_SUCCESS_WEBHOOK"]
 requests.post(webhook, json={"msgtype": "text", "text": {"content": message}})
 ```
 
 ### Webhook
-- 馬到成功群：`https://oapi.dingtalk.com/robot/send?access_token=93b759980ae566ac2131777f6de2b50441a9ab122dfcbe3801588ab0538b8c4c`
+- 馬到成功群：從環境變量 `DINGTALK_MA_DAO_SUCCESS_WEBHOOK` 讀取，不要寫入文檔或代碼。
 
 ---
 

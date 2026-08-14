@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 # ========== 配置 ==========
 EXCEL_PATH = r"C:\Users\wangzengzeng\Desktop\益智业绩表.xlsx"
 SHEET_NAME = "2026年5月"
-WEBHOOK_URL = "https://oapi.dingtalk.com/robot/send?access_token=93b759980ae566ac2131777f6de2b50441a9ab122dfcbe3801588ab0538b8c4c"
+WEBHOOK_URL = os.environ.get("DINGTALK_MA_DAO_SUCCESS_WEBHOOK", "")
 
 BASELINE = {
     1:0, 2:1, 3:2, 4:4, 5:6, 6:9, 7:12, 8:16, 9:21, 10:26,

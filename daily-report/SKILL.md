@@ -122,7 +122,7 @@ YYYY年MM月DD日 HH:MM
 ### 第七步：發送到釘釘群
 
 - 目標群：「港澳5月馬到成功群」
-- Webhook：`https://oapi.dingtalk.com/robot/send?access_token=93b759980ae566ac2131777f6de2b50441a9ab122dfcbe3801588ab0538b8c4c`
+- Webhook：從環境變量 `DINGTALK_MA_DAO_SUCCESS_WEBHOOK` 讀取，不要寫入文檔或代碼。
 
 ---
 

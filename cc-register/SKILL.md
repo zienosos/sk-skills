@@ -77,8 +77,8 @@ B：852 94198222
 
 ## 步驟2：寫入飛書表格
 
-1. Wiki token: `AFIfwiufJiKqijk40SsciVVhnEb`
-2. obj_token: `BCgDsFcoRh4G76tvx7zcFg4kn7W`（電子表格）
+1. Wiki token: 從環境變量 `FEISHU_CC_REGISTER_WIKI_TOKEN` 讀取，不要寫入文檔或代碼。
+2. obj_token: 從環境變量 `FEISHU_CC_REGISTER_OBJ_TOKEN` 讀取，不要寫入文檔或代碼。
 3. 用 `feishu_sheet` API寫入A列下一個空行
 4. **⚠️ B列連結=號後面的號碼是「平台大用戶ID」**
 
@@ -149,8 +149,8 @@ await cdp.send("Input.dispatchMouseEvent", {
 
 | 字段 | 內容 |
 |------|------|
-| Wiki token | `AFIfwiufJiKqijk40SsciVVhnEb` |
-| obj_token | `BCgDsFcoRh4G76tvx7zcFg4kn7W` |
+| Wiki token | `FEISHU_CC_REGISTER_WIKI_TOKEN` |
+| obj_token | `FEISHU_CC_REGISTER_OBJ_TOKEN` |
 | A列 | 平台用戶ID（10位數字） |
 | B列 | 自動生成的注冊連結（帶invite_userID） |
 
